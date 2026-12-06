@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CS Technologies — Robotics Kit 12-Project Short Manual</title>
+  <style>
+    @page { size: A4 portrait; margin: 8.5mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      background: #fff;
+      font-size: 8.7pt;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 193mm;
+      height: 280mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .doc-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff; border-radius: 8px; margin-bottom: 6px;
+    }
+    .doc-brand { display: flex; align-items: center; gap: 9px; }
+    .logo-wrap { width: 40px; height: 40px; background: #fff; border-radius: 7px; padding: 3px; flex-shrink: 0; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .doc-header h1 { font-size: 13.5pt; font-weight: 800; line-height: 1.1; }
+    .doc-header p { font-size: 7.8pt; color: #bae6fd; margin-top: 2px; }
+    .doc-pill { background: #f59e0b; color: #0f172a; font-weight: 800; font-size: 7.8pt; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .rules-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+      font-size: 7.7pt;
+    }
+    .rule-pill {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #2563eb;
+      border-radius: 6px; padding: 5px 8px; color: #334155;
+    }
+    .rule-pill.warn { border-left-color: #f59e0b; background: #fffbeb; }
+    .rule-pill strong { color: #0f172a; }
+    .track-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      padding: 4px 10px; border-radius: 6px; font-size: 8.5pt; font-weight: 800; margin-bottom: 6px;
+    }
+    .track-bar.teal { background: #f0fdfa; border-color: #99f6e4; color: #115e59; }
+    .track-bar span:last-child { font-size: 7.6pt; font-weight: 700; }
+    .cards-stack { display: flex; flex-direction: column; gap: 6.5px; flex: 1; }
+    .p-card {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 6.5px 8px; background: #fff;
+      display: grid; grid-template-columns: 136px 1fr 186px; gap: 8px; align-items: center; flex: 1;
+    }
+    .p-left { display: flex; flex-direction: column; gap: 4px; }
+    .p-img-wrap {
+      position: relative; width: 136px; height: 86px; border-radius: 6px; overflow: hidden;
+      border: 1px solid #cbd5e1; background: #f1f5f9;
+    }
+    .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-num {
+      position: absolute; top: 4px; left: 4px; background: rgba(15,23,42,0.88); color: #fff;
+      font-size: 6.8pt; font-weight: 800; padding: 1.5px 6px; border-radius: 999px;
+    }
+    .p-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .badge { font-size: 6.8pt; font-weight: 700; padding: 1.5px 5px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge.v { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .p-mid h3 { font-size: 10pt; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .p-parts {
+      font-size: 7.2pt; color: #0369a1; font-weight: 700; margin-bottom: 3px;
+      background: #f0f9ff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bae6fd;
+    }
+    .p-steps { padding-left: 14px; font-size: 7.8pt; color: #334155; }
+    .p-steps li { margin-bottom: 1.5px; }
+    .p-tip {
+      margin-top: 3px; font-size: 7.2pt; color: #475569; background: #f8fafc;
+      border-left: 2.5px solid #0d9488; padding: 2px 6px; border-radius: 3px;
+    }
+    .p-diag {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 4px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .p-diag-title { font-size: 6.7pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 2px; }
+    .p-diag svg { width: 176px; height: 106px; display: block; }
+    .kit-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 5px 8px; margin-top: 5px;
+    }
+    .kit-box h2 { font-size: 8.5pt; font-weight: 800; margin-bottom: 3px; color: #0f172a; }
+    .kit-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px 6px; font-size: 6.8pt; color: #334155; }
+    .doc-footer {
+      margin-top: 5px; padding: 6px 10px; background: #0f172a; color: #e2e8f0;
+      border-radius: 7px; display: flex; justify-content: space-between; align-items: center; font-size: 7.3pt;
+    }
+    .doc-footer strong { color: #38bdf8; }
+    .page-num { text-align: right; font-size: 7pt; color: #64748b; margin-top: 3px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: Header + Rules + Projects 1-3 -->
+  <section class="page">
+    <div>
+      <header class="doc-header">
+        <div class="doc-brand">
+          <div class="logo-wrap"><img src="images/cs_tech_logo.png" alt="CS Tech" /></div>
+          <div>
+            <h1>Robotics &amp; Electronics Kit — 12-Project Quick Manual</h1>
+            <p>CS Technologies · Safe 1.5V &amp; 3V Battery Labs (Solder-Free STEM Booklet)</p>
+          </div>
+        </div>
+        <div class="doc-pill">12 Projects · 4 Pages</div>
+      </header>
+      <div class="rules-bar">
+        <div class="rule-pill warn"><strong>🛡️ Safety:</strong> Use 1.5V/3V cells only · Switch OFF before rewiring · Never short Red (+) to Black (−).</div>
+        <div class="rule-pill"><strong>🔋 Power &amp; LEDs:</strong> 1.5V Case (1 Cell) or 3V Case (2 Cells) · Long LED leg = (+) · Always use 1kΩ resistor on 3V!</div>
+      </div>
+      <div class="track-bar">
+        <span>⚡ PART A: CORE KIT BOX PROJECTS (PROJECTS 1–3)</span>
+        <span>Alligator Clips · 1.5V / 3V</span>
+      </div>
+    </div>
+    <div class="cards-stack">
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_1_fan.jpg" alt="Project 01" />
+        <span class="p-num">PROJECT 01</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">1.5V / 3V</span>
+        <span class="badge">Kit Box #1</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Turbo Mini Fan (DC Motor & Switch)</h3>
+      <div class="p-parts">Parts: 130 DC Motor, 4-Blade Fan, 1.5V Cell + Single Case, Rocker Switch, Alligator Clips (×2), 10cm Wires</div>
+      <ol class="p-steps">
+        <li>Push the 4-blade teal fan snugly onto the 130 DC motor shaft.</li><li>Set the rocker switch to <strong>OFF (O)</strong>. Wire <strong>Red (+)</strong> → Switch → Red Clip → Motor Tab 1.</li><li>Clip Black Clip from Motor Tab 2 back to battery <strong>Black (−)</strong>.</li><li>Insert the 1.5V cell and flip switch <strong>ON (I)</strong> to spin!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Swap the two clips on the motor tabs to reverse spin & airflow direction!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Motor Series Loop</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 52 108 L 28 108 L 28 38 L 86 38" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+      <path d="M 154 38 L 212 38 L 212 108 L 178 108" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      <line x1="88" y1="108" x2="146" y2="108" stroke="#2563eb" stroke-width="2.5"/>
+      
+  <g transform="translate(70,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">1.5V / 3V</text>
+  </g>
+      
+  <g transform="translate(162,108)">
+    <circle cx="-14" cy="0" r="3" fill="#0f172a"/>
+    <circle cx="14" cy="0" r="3" fill="#0f172a"/>
+    <line x1="-14" y1="0" x2="11" y2="-10" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">SW (ON/OFF)</text>
+  </g>
+      <circle cx="116" cy="38" r="20" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+      <text x="116" y="42" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">M</text>
+      <rect x="136" y="34" width="14" height="8" fill="#64748b"/>
+      <path d="M 152 18 Q 164 38 152 58" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+      <text x="116" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">130 DC MOTOR + FAN</text>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_2_bulb.jpg" alt="Project 02" />
+        <span class="p-num">PROJECT 02</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">1.5V / 3V</span>
+        <span class="badge">Kit Box #2</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Mini Desk Lamp (Bulb & Holder Circuit)</h3>
+      <div class="p-parts">Parts: Small 1.5V DC Bulb, Bulb Holder, 1.5V / 3V Case, Rocker Switch, Alligator Clips (×2), 10cm Wires</div>
+      <ol class="p-steps">
+        <li>Screw the miniature bulb clockwise into the screw-base bulb holder firmly.</li><li>Wire battery <strong>Red (+)</strong> → Rocker Switch → Red Clip → Bulb Holder Tab 1.</li><li>Clip Black Clip from Bulb Holder Tab 2 back to battery <strong>Black (−)</strong>.</li><li>Flip switch ON to light the filament! (Use 3V case if bulb is 2.5V rated.)</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Compare brightness with 1 × 1.5V cell vs 2 × 1.5V cells (3V)!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Lamp Series Loop</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 52 108 L 28 108 L 28 40 L 100 40" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+      <path d="M 140 40 L 212 40 L 212 108 L 178 108" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      
+  <g transform="translate(70,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">1.5V / 3V</text>
+  </g>
+      
+  <g transform="translate(162,108)">
+    <circle cx="-14" cy="0" r="3" fill="#0f172a"/>
+    <circle cx="14" cy="0" r="3" fill="#0f172a"/>
+    <line x1="-14" y1="0" x2="11" y2="-10" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">SW (ON/OFF)</text>
+  </g>
+      <line x1="88" y1="108" x2="146" y2="108" stroke="#2563eb" stroke-width="2.5"/>
+      <circle cx="120" cy="36" r="20" fill="#fef08a" stroke="#d97706" stroke-width="2.2"/>
+      <path d="M 111 42 Q 120 25 129 42" fill="none" stroke="#b45309" stroke-width="2.2"/>
+      <rect x="110" y="53" width="20" height="8" rx="2" fill="#94a3b8"/>
+      <text x="120" y="12" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">BULB IN HOLDER</text>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_3_electromagnet.jpg" alt="Project 03" />
+        <span class="p-num">PROJECT 03</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">1.5V</span>
+        <span class="badge">Kit Box #3</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Super Electromagnet (Nail + Copper Coil)</h3>
+      <div class="p-parts">Parts: Iron Nail, Copper Wire (50–60cm), Paperclips (×2–3), 1.5V Cell + Case, Rocker Switch, Alligator Clips (×2)</div>
+      <ol class="p-steps">
+        <li>Wrap the 50–60cm copper wire tightly around the iron nail, leaving 3cm tails at both ends.</li><li>Scrape/sand 1cm at both wire tips if coated so bare copper touches the clips.</li><li>Wire 1.5V battery → Switch → Alligator Clips onto both coil ends.</li><li>Switch ON for 5–10 sec to pick up paperclips; switch OFF to release!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Compare 15 turns vs 35 turns—keep ON only 5–10 sec at a time so wire stays cool!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Electromagnet Loop</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 52 108 L 28 108 L 28 42 L 76 42" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+      <path d="M 164 42 L 212 42 L 212 108 L 178 108" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      
+  <g transform="translate(70,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">1.5V CELL</text>
+  </g>
+      
+  <g transform="translate(162,108)">
+    <circle cx="-14" cy="0" r="3" fill="#0f172a"/>
+    <circle cx="14" cy="0" r="3" fill="#0f172a"/>
+    <line x1="-14" y1="0" x2="11" y2="-10" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">SW (ON/OFF)</text>
+  </g>
+      <line x1="88" y1="108" x2="146" y2="108" stroke="#2563eb" stroke-width="2.5"/>
+      <rect x="64" y="36" width="114" height="12" rx="3" fill="#94a3b8"/>
+      <polygon points="64,36 50,42 64,48" fill="#475569"/>
+      <path d="M 80 32 Q 86 22 92 32 T 104 32 T 116 32 T 128 32 T 140 32 T 152 32 T 164 32" fill="none" stroke="#d97706" stroke-width="2.5"/>
+      <rect x="80" y="32" width="84" height="20" rx="3" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="38" y="54" width="18" height="7" rx="3.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+      <rect x="44" y="64" width="18" height="7" rx="3.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+      <text x="120" y="16" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">IRON NAIL + COPPER COIL</text>
+    
+  </svg>
+    </div>
+  </article>
+    </div>
+    <div class="page-num">CS Technologies · Robotics Kit 12-Project Manual — Page 1 of 4</div>
+  </section>
+
+  <!-- PAGE 2: Projects 4-6 -->
+  <section class="page">
+    <div class="track-bar teal">
+      <span>🔬 PART B: BREADBOARD, LEDS &amp; BUZZER LABS (PROJECTS 4–6)</span>
+      <span>Mini Breadboard · 3V Double-Cell</span>
+    </div>
+    <div class="cards-stack">
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_4_breadboard_led.png" alt="Project 04" />
+        <span class="p-num">PROJECT 04</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Breadboard</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Breadboard LED Torch & Polarity Lab</h3>
+      <div class="p-parts">Parts: Mini Breadboard, 5mm White LED, 1kΩ Resistor, M-M Jumpers, 3V Double-Cell Case + 2× 1.5V</div>
+      <ol class="p-steps">
+        <li>Load 2 × 1.5V cells into the <strong>3V double-cell case</strong>.</li><li>Plug the <strong>1kΩ resistor</strong> from Row 2 (Col A) to Row 6 (Col A).</li><li>Plug LED <strong>long leg (+)</strong> into Row 6 (Col B) and <strong>short leg (−)</strong> into Row 8 (Col B).</li><li>Connect battery <strong>Red (+)</strong> to Row 2 and <strong>Black (−)</strong> to Row 8—LED glows!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Flip the LED backwards—does it light? Now test Red and Green 5mm LEDs!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Series LED Schematic</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 102 108 L 32 108 L 32 42 L 62 42" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+      <line x1="102" y1="42" x2="146" y2="42" stroke="#d97706" stroke-width="2.8"/>
+      <path d="M 172 42 L 208 42 L 208 108 L 138 108" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      
+  <g transform="translate(82,42)">
+    <rect x="-20" y="-7" width="40" height="14" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="-12" y="-7" width="3.5" height="14" fill="#78350f"/>
+    <rect x="-4" y="-7" width="3.5" height="14" fill="#0f172a"/>
+    <rect x="4" y="-7" width="3.5" height="14" fill="#dc2626"/>
+    <rect x="12" y="-7" width="2.5" height="14" fill="#f59e0b"/>
+    <text x="0" y="-11" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">1kΩ</text>
+  </g>
+      
+  <g transform="translate(159,42)">
+    <circle cx="0" cy="0" r="13" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">WHITE LED</text>
+  </g>
+      
+  <g transform="translate(120,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">3V (2×1.5V)</text>
+  </g>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_5_traffic_leds.jpg" alt="Project 05" />
+        <span class="p-num">PROJECT 05</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Parallel</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Traffic Signal Trio (Red, Green & White)</h3>
+      <div class="p-parts">Parts: Mini Breadboard, Red/Green/White 5mm LEDs, 1kΩ Resistor, Rocker Switch, M-M Jumpers, 3V Case</div>
+      <ol class="p-steps">
+        <li>Wire <strong>+3V</strong> → Rocker Switch → <strong>1kΩ resistor</strong> to the top positive breadboard rail.</li><li>Plug Red, Green, and White LEDs across separate columns with all <strong>long legs (+)</strong> on the + rail.</li><li>Jump every LED <strong>short leg (−)</strong> to the bottom <strong>GND (−)</strong> rail.</li><li>Flip switch ON to illuminate all three colors at once!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Use a jumper wire to tap each LED one by one like a real traffic signal!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Parallel LED Bus</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <line x1="28" y1="30" x2="212" y2="30" stroke="#dc2626" stroke-width="2.8"/>
+      <line x1="28" y1="115" x2="212" y2="115" stroke="#2563eb" stroke-width="2.8"/>
+      <text x="120" y="17" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">+3V VIA SWITCH &amp; 1kΩ</text>
+      <text x="120" y="132" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">− GROUND RAIL</text>
+      <line x1="65" y1="30" x2="65" y2="115" stroke="#64748b" stroke-width="2"/>
+      <line x1="120" y1="30" x2="120" y2="115" stroke="#64748b" stroke-width="2"/>
+      <line x1="175" y1="30" x2="175" y2="115" stroke="#64748b" stroke-width="2"/>
+      <circle cx="65" cy="30" r="3" fill="#dc2626"/><circle cx="120" cy="30" r="3" fill="#dc2626"/><circle cx="175" cy="30" r="3" fill="#dc2626"/>
+      <circle cx="65" cy="115" r="3" fill="#2563eb"/><circle cx="120" cy="115" r="3" fill="#2563eb"/><circle cx="175" cy="115" r="3" fill="#2563eb"/>
+      
+  <g transform="translate(65,72)">
+    <circle cx="0" cy="0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#991b1b" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#991b1b" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">RED</text>
+  </g>
+      
+  <g transform="translate(120,72)">
+    <circle cx="0" cy="0" r="13" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#166534" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#166534" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">GREEN</text>
+  </g>
+      
+  <g transform="translate(175,72)">
+    <circle cx="0" cy="0" r="13" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">WHITE</text>
+  </g>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_6_buzzer.jpg" alt="Project 06" />
+        <span class="p-num">PROJECT 06</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Audio</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Electronic Quiz Buzzer (Game Alarm)</h3>
+      <div class="p-parts">Parts: Mini Breadboard, Active/Piezo Buzzer, Rocker Switch, M-M / M-F Jumpers, 3V Double-Cell Case</div>
+      <ol class="p-steps">
+        <li>Find the <strong>(+)</strong> mark or longer pin on the buzzer and plug it into Row 5; plug <strong>(−)</strong> into Row 9.</li><li>Wire 3V <strong>Red (+)</strong> → Rocker Switch → jumper to Row 5 (+).</li><li>Connect 3V <strong>Black (−)</strong> to Row 9 (−).</li><li>Flip switch ON to sound a crisp 3V quiz alarm tone!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Add a Red LED + 1kΩ resistor in parallel so it beeps AND flashes!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Buzzer Schematic</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 52 108 L 28 108 L 28 40 L 100 40" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+      <path d="M 140 40 L 212 40 L 212 108 L 178 108" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      
+  <g transform="translate(70,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">3V PACK</text>
+  </g>
+      
+  <g transform="translate(162,108)">
+    <circle cx="-14" cy="0" r="3" fill="#0f172a"/>
+    <circle cx="14" cy="0" r="3" fill="#0f172a"/>
+    <line x1="-14" y1="0" x2="11" y2="-10" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">SW (ON/OFF)</text>
+  </g>
+      <line x1="88" y1="108" x2="146" y2="108" stroke="#2563eb" stroke-width="2.5"/>
+      <circle cx="120" cy="40" r="20" fill="#0f172a" stroke="#0284c7" stroke-width="2.4"/>
+      <circle cx="120" cy="40" r="5" fill="#38bdf8"/>
+      <path d="M 146 25 Q 158 40 146 55" fill="none" stroke="#d97706" stroke-width="2.2"/>
+      <path d="M 153 19 Q 168 40 153 61" fill="none" stroke="#d97706" stroke-width="2"/>
+      <text x="95" y="34" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+      <text x="141" y="34" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+      <text x="120" y="72" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">PIEZO BUZZER</text>
+    
+  </svg>
+    </div>
+  </article>
+    </div>
+    <div class="page-num">CS Technologies · Robotics Kit 12-Project Manual — Page 2 of 4</div>
+  </section>
+
+  <!-- PAGE 3: Projects 7-9 -->
+  <section class="page">
+    <div class="track-bar">
+      <span>🧠 PART C: TOUCH SENSOR, TRANSISTOR &amp; LDR SMART LABS (PROJECTS 7–9)</span>
+      <span>Sensors &amp; Semiconductors · 3V</span>
+    </div>
+    <div class="cards-stack">
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_7_touch.jpg" alt="Project 07" />
+        <span class="p-num">PROJECT 07</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Touch IC</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Touch-Activated Magic Light</h3>
+      <div class="p-parts">Parts: Touch Sensor (Chip Only), Mini Breadboard, M-F / F-F Jumpers, 5mm Red LED, 1kΩ Resistor, 3V Case</div>
+      <ol class="p-steps">
+        <li>Locate the 3 touch chip pins: <strong>VCC (+)</strong>, <strong>SIG / I/O (Output)</strong>, and <strong>GND (−)</strong>.</li><li>Use M-F jumpers to connect <strong>VCC → +3V</strong> and <strong>GND → −</strong> on the breadboard.</li><li>Wire <strong>SIG / I/O</strong> → <strong>1kΩ resistor</strong> → <strong>Red LED (+)</strong> → LED (−) to <strong>GND</strong>.</li><li>Tap the touch sensor pad with your finger—the Red LED lights up!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Test touching through a sheet of paper or thin ruler—does it still trigger?</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Touch Sensor Pinout</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <rect x="16" y="26" width="64" height="84" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+      <circle cx="48" cy="56" r="15" fill="#bfdbfe" stroke="#fff" stroke-width="2"/>
+      <text x="48" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">TOUCH CHIP</text>
+      <line x1="80" y1="40" x2="150" y2="40" stroke="#dc2626" stroke-width="2.6"/>
+      <line x1="80" y1="68" x2="112" y2="68" stroke="#d97706" stroke-width="2.6"/>
+      <line x1="152" y1="68" x2="182" y2="68" stroke="#d97706" stroke-width="2.6"/>
+      <path d="M 80 100 L 195 100 L 195 81" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+      <text x="115" y="34" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">VCC → +3V</text>
+      <text x="95" y="62" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b45309">SIG</text>
+      <text x="135" y="114" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">GND (−)</text>
+      
+  <g transform="translate(132,68)">
+    <rect x="-20" y="-7" width="40" height="14" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="-12" y="-7" width="3.5" height="14" fill="#78350f"/>
+    <rect x="-4" y="-7" width="3.5" height="14" fill="#0f172a"/>
+    <rect x="4" y="-7" width="3.5" height="14" fill="#dc2626"/>
+    <rect x="12" y="-7" width="2.5" height="14" fill="#f59e0b"/>
+    <text x="0" y="-11" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">1kΩ</text>
+  </g>
+      
+  <g transform="translate(195,68)">
+    <circle cx="0" cy="0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#991b1b" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#991b1b" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a"></text>
+  </g>
+      <text x="195" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#991b1b">LED</text>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_8_transistor.jpg" alt="Project 08" />
+        <span class="p-num">PROJECT 08</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Transistor</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Transistor Amplifier (Touch & Water Detector)</h3>
+      <div class="p-parts">Parts: BC754 Transistor, Mini Breadboard, 1kΩ Resistor, 5mm Green LED, M-M Jumpers, 3V Case</div>
+      <ol class="p-steps">
+        <li>Insert the 3 legs of the <strong>BC754</strong> transistor into 3 separate rows (verify C-B-E pinout).</li><li>Wire <strong>+3V</strong> → <strong>1kΩ resistor</strong> → <strong>Green LED (+)</strong> → LED (−) to <strong>Collector (C)</strong>.</li><li>Wire <strong>Emitter (E)</strong> to <strong>GND (−)</strong>.</li><li>Plug 2 loose jumper wires to <strong>+3V</strong> and <strong>Base (B)</strong>. Touch both tips (or dip in water) to glow!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Dip the two probe tips in a cup of water to make a Water-Level Detector!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Transistor Amplifier</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <circle cx="138" cy="76" r="22" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+      <line x1="129" y1="62" x2="129" y2="90" stroke="#0f172a" stroke-width="3"/>
+      <line x1="94" y1="76" x2="129" y2="76" stroke="#d97706" stroke-width="2.5"/>
+      <line x1="129" y1="68" x2="152" y2="48" stroke="#16a34a" stroke-width="2.5"/>
+      <line x1="129" y1="84" x2="152" y2="104" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="108" y="70" font-size="8" font-weight="800" fill="#b45309">B</text>
+      <text x="155" y="46" font-size="8" font-weight="800" fill="#166534">C</text>
+      <text x="157" y="109" font-size="8" font-weight="800" fill="#2563eb">E</text>
+      <path d="M 152 48 L 152 24 L 182 24" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+      
+  <g transform="translate(195,24)">
+    <circle cx="0" cy="0" r="13" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#166534" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#166534" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">LED</text>
+  </g>
+      <text x="210" y="65" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">+3V / 1kΩ</text>
+      <path d="M 94 76 L 62 76 L 62 56" fill="none" stroke="#d97706" stroke-width="2.4"/>
+      <path d="M 28 24 L 28 56" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+      <circle cx="28" cy="56" r="3" fill="#dc2626"/><circle cx="62" cy="56" r="3" fill="#d97706"/>
+      <text x="45" y="42" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">PROBES</text>
+      <text x="28" y="16" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">+3V</text>
+      <line x1="152" y1="104" x2="152" y2="124" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="152" y="136" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">GND (−)</text>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_9_ldr_night_light.png" alt="Project 09" />
+        <span class="p-num">PROJECT 09</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Smart LDR</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Automatic Night Sentinel (LDR Smart Light)</h3>
+      <div class="p-parts">Parts: LDR Photoresistor, BC754 Transistor, 1kΩ Resistor, 5mm White LED, Mini Breadboard, 3V Case</div>
+      <ol class="p-steps">
+        <li>Connect the <strong>1kΩ resistor</strong> from <strong>+3V</strong> to the transistor <strong>Base (B)</strong> leg.</li><li>Connect the <strong>LDR</strong> between <strong>Base (B)</strong> and <strong>GND (−)</strong>.</li><li>Wire <strong>+3V → White LED (+)</strong> → LED (−) to <strong>Collector (C)</strong>, and <strong>Emitter (E)</strong> to <strong>GND (−)</strong>.</li><li>Cup your hand over the LDR to block light—watch the White LED glow automatically!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Swap the White LED for your Buzzer to build a dark-drawer intruder alarm!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">LDR Voltage Divider</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <line x1="48" y1="26" x2="48" y2="76" stroke="#d97706" stroke-width="2.5"/>
+      
+  <g transform="translate(48,26)">
+    <rect x="-20" y="-7" width="40" height="14" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="-12" y="-7" width="3.5" height="14" fill="#78350f"/>
+    <rect x="-4" y="-7" width="3.5" height="14" fill="#0f172a"/>
+    <rect x="4" y="-7" width="3.5" height="14" fill="#dc2626"/>
+    <rect x="12" y="-7" width="2.5" height="14" fill="#f59e0b"/>
+    <text x="0" y="-11" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">1kΩ (+3V)</text>
+  </g>
+      <circle cx="48" cy="92" r="15" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+      <path d="M 38 92 Q 43 85 48 92 T 58 92" fill="none" stroke="#c2410c" stroke-width="2"/>
+      <line x1="48" y1="107" x2="48" y2="126" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="48" y="137" text-anchor="middle" font-size="7.5" font-weight="800" fill="#c2410c">LDR → GND</text>
+      <circle cx="48" cy="62" r="3" fill="#d97706"/>
+      <line x1="48" y1="62" x2="112" y2="62" stroke="#d97706" stroke-width="2.5"/>
+      <circle cx="132" cy="62" r="20" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+      <text x="132" y="65" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">BC754</text>
+      <line x1="152" y1="52" x2="180" y2="52" stroke="#0284c7" stroke-width="2.5"/>
+      
+  <g transform="translate(195,52)">
+    <circle cx="0" cy="0" r="13" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">LED</text>
+  </g>
+      <line x1="132" y1="82" x2="132" y2="124" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="132" y="136" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">GND (−)</text>
+    
+  </svg>
+    </div>
+  </article>
+    </div>
+    <div class="page-num">CS Technologies · Robotics Kit 12-Project Manual — Page 3 of 4</div>
+  </section>
+
+  <!-- PAGE 4: Projects 10-12 + 25-Item Kit Summary + Footer -->
+  <section class="page">
+    <div class="track-bar teal">
+      <span>🚀 PART D: SCIENCE TESTER &amp; COMPOUND BUILDS (PROJECTS 10–12)</span>
+      <span>Multi-Component Challenges · 3V</span>
+    </div>
+    <div class="cards-stack">
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_10_continuity_tester.png" alt="Project 10" />
+        <span class="p-num">PROJECT 10</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Science Lab</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Conductivity & Wire Tester (Does It Conduct?)</h3>
+      <div class="p-parts">Parts: Mini Breadboard, 5mm Green LED, 1kΩ Resistor, Buzzer, Alligator Clips / Jumpers, 3V Case</div>
+      <ol class="p-steps">
+        <li>Wire <strong>+3V</strong> → <strong>1kΩ resistor</strong> → <strong>Green LED (+)</strong> → LED (−) → <strong>Buzzer (+)</strong>.</li><li>Connect one test probe wire to <strong>Buzzer (−)</strong> and a second test probe wire to <strong>GND (−)</strong>.</li><li>Touch the two probe tips together first to verify the Green LED lights and Buzzer beeps.</li><li>Touch both probes to a metal coin, aluminum foil, pencil graphite, and plastic ruler!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Test 5 classroom items and classify them into Conductors vs Insulators!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Continuity Probe Loop</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 32 108 L 32 38 L 60 38" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+      
+  <g transform="translate(80,38)">
+    <rect x="-20" y="-7" width="40" height="14" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="-12" y="-7" width="3.5" height="14" fill="#78350f"/>
+    <rect x="-4" y="-7" width="3.5" height="14" fill="#0f172a"/>
+    <rect x="4" y="-7" width="3.5" height="14" fill="#dc2626"/>
+    <rect x="12" y="-7" width="2.5" height="14" fill="#f59e0b"/>
+    <text x="0" y="-11" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">1kΩ</text>
+  </g>
+      <line x1="100" y1="38" x2="114" y2="38" stroke="#d97706" stroke-width="2.6"/>
+      
+  <g transform="translate(128,38)">
+    <circle cx="0" cy="0" r="13" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#166534" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#166534" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">LED</text>
+  </g>
+      <line x1="141" y1="38" x2="162" y2="38" stroke="#d97706" stroke-width="2.6"/>
+      <circle cx="177" cy="38" r="15" fill="#0f172a" stroke="#0284c7" stroke-width="2"/>
+      <text x="177" y="41" text-anchor="middle" font-size="7" font-weight="800" fill="#38bdf8">BZZ</text>
+      <path d="M 192 38 L 214 38 L 214 68" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <path d="M 140 108 L 214 108 L 214 92" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <circle cx="214" cy="80" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+      <text x="214" y="83" text-anchor="middle" font-size="7" font-weight="800" fill="#0f172a">TEST</text>
+      
+  <g transform="translate(86,108)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">3V PACK</text>
+  </g>
+      <line x1="32" y1="108" x2="68" y2="108" stroke="#dc2626" stroke-width="2.6"/>
+      <line x1="104" y1="108" x2="140" y2="108" stroke="#2563eb" stroke-width="2.6"/>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_11_motor_light_station.png" alt="Project 11" />
+        <span class="p-num">PROJECT 11</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Parallel Power</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Dual-Mode Motor & Light Control Station</h3>
+      <div class="p-parts">Parts: 3V Double-Cell Case, Rocker Switch, 130 DC Motor + Fan, Small DC Bulb + Holder, 10cm Wires, Alligator Clips</div>
+      <ol class="p-steps">
+        <li>Wire <strong>3V (+)</strong> into one pin of the Rocker Switch.</li><li>From the switch output pin, branch two wires: one to <strong>Motor Tab 1</strong> and one to <strong>Bulb Holder Tab 1</strong>.</li><li>Connect <strong>Motor Tab 2</strong> and <strong>Bulb Holder Tab 2</strong> both back to <strong>3V (−)</strong>.</li><li>Flip the switch ON—the fan spins AND the lamp glows at full 3V power!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Try wiring the Motor and Bulb in SERIES instead—why do both run slower/dimmer?</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Parallel Motor + Bulb</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <path d="M 52 112 L 24 112 L 24 30 L 185 30" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+      <path d="M 178 112 L 216 112 L 216 30" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+      
+  <g transform="translate(70,112)">
+    <line x1="-18" y1="0" x2="-6" y2="0" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="-6" y1="-11" x2="-6" y2="11" stroke="#dc2626" stroke-width="3"/>
+    <line x1="2" y1="-6" x2="2" y2="6" stroke="#2563eb" stroke-width="4"/>
+    <line x1="2" y1="0" x2="18" y2="0" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="-13" y="-12" font-size="8.5" font-weight="800" fill="#dc2626">+</text>
+    <text x="6" y="-12" font-size="8.5" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">3V PACK</text>
+  </g>
+      
+  <g transform="translate(162,112)">
+    <circle cx="-14" cy="0" r="3" fill="#0f172a"/>
+    <circle cx="14" cy="0" r="3" fill="#0f172a"/>
+    <line x1="-14" y1="0" x2="11" y2="-10" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="0" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">SW (ON/OFF)</text>
+  </g>
+      <line x1="88" y1="112" x2="146" y2="112" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="95" y1="30" x2="95" y2="74" stroke="#64748b" stroke-width="2"/>
+      <line x1="165" y1="30" x2="165" y2="74" stroke="#64748b" stroke-width="2"/>
+      <line x1="95" y1="74" x2="216" y2="74" stroke="#2563eb" stroke-width="2"/>
+      <circle cx="95" cy="52" r="15" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <text x="95" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">M</text>
+      <circle cx="165" cy="52" r="15" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
+      <text x="165" y="55" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">BULB</text>
+      <circle cx="95" cy="30" r="3" fill="#dc2626"/><circle cx="165" cy="30" r="3" fill="#dc2626"/>
+    
+  </svg>
+    </div>
+  </article>
+      
+  <article class="p-card">
+    <div class="p-left">
+      <div class="p-img-wrap">
+        <img src="images/project_12_touch_alarm.png" alt="Project 12" />
+        <span class="p-num">PROJECT 12</span>
+      </div>
+      <div class="p-badges">
+        <span class="badge v">3V (2×1.5V)</span>
+        <span class="badge">Security System</span>
+      </div>
+    </div>
+    <div class="p-mid">
+      <h3>Touch-Triggered Buzzer & Strobe Alarm</h3>
+      <div class="p-parts">Parts: Touch Sensor (Chip Only), BC754 Transistor, Buzzer, 5mm Red LED + 1kΩ, Breadboard & Jumpers, 3V Case</div>
+      <ol class="p-steps">
+        <li>Power Touch Chip: <strong>VCC → +3V</strong> and <strong>GND → −</strong> using M-F jumpers.</li><li>Connect Touch Chip <strong>SIG</strong> pin directly to the <strong>Base (B)</strong> of the BC754 transistor.</li><li>Connect <strong>+3V → 1kΩ + Red LED (+)</strong> AND <strong>+3V → Buzzer (+)</strong> both into <strong>Collector (C)</strong>.</li><li>Wire <strong>Emitter (E) → GND (−)</strong>. Tap the touch pad to trigger siren + strobe!</li>
+      </ol>
+      <div class="p-tip"><strong>Tip:</strong> Swap the Touch Chip for the LDR divider from Project 9 to build a Light-Triggered Siren!</div>
+    </div>
+    <div class="p-diag">
+      <div class="p-diag-title">Sensor + Driver Alarm</div>
+      <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="g10" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="240" height="145" rx="6" fill="#f8fafc"/>
+    <rect width="240" height="145" rx="6" fill="url(#g10)"/>
+    
+      <rect x="14" y="34" width="52" height="66" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8"/>
+      <circle cx="40" cy="58" r="12" fill="#bfdbfe" stroke="#fff" stroke-width="1.5"/>
+      <text x="40" y="88" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">TOUCH</text>
+      <line x1="66" y1="67" x2="108" y2="67" stroke="#d97706" stroke-width="2.5"/>
+      <text x="86" y="61" text-anchor="middle" font-size="7" font-weight="800" fill="#b45309">SIG→B</text>
+      <circle cx="126" cy="67" r="18" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+      <text x="126" y="70" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">BC754</text>
+      <line x1="126" y1="85" x2="126" y2="122" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="126" y="134" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">E → GND (−)</text>
+      <path d="M 140 55 L 165 36 L 185 36" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+      <path d="M 165 36 L 165 88 L 185 88" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+      
+  <g transform="translate(202,36)">
+    <circle cx="0" cy="0" r="13" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    <polygon points="-5,-6 -5,6 6,0" fill="#ffffff" stroke="#991b1b" stroke-width="1"/>
+    <line x1="6" y1="-6" x2="6" y2="6" stroke="#991b1b" stroke-width="2"/>
+    <path d="M 7 -13 L 13 -19 M 13 -19 L 9 -19 M 13 -19 L 13 -15" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <text x="-17" y="-8" font-size="8" font-weight="800" fill="#dc2626">+</text>
+    <text x="15" y="-8" font-size="8" font-weight="800" fill="#2563eb">−</text>
+    <text x="0" y="23" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">LED+1kΩ</text>
+  </g>
+      <circle cx="202" cy="88" r="14" fill="#0f172a" stroke="#0284c7" stroke-width="2"/>
+      <text x="202" y="91" text-anchor="middle" font-size="7" font-weight="800" fill="#38bdf8">BZZ</text>
+    
+  </svg>
+    </div>
+  </article>
+    </div>
+    <div>
+      <section class="kit-box">
+        <h2>📦 25-Item Kit Checklist (components.csv):</h2>
+        <div class="kit-grid">
+          <div>☐ 1. Mini Breadboard</div><div>☐ 2. Jumpers (M-M)</div><div>☐ 3. Jumpers (M-F)</div><div>☐ 4. Jumpers (F-F)</div><div>☐ 5. 10cm Wires</div>
+          <div>☐ 6. Alligator Clips ×2</div><div>☐ 7. Rocker Switch</div><div>☐ 8. Piezo Buzzer</div><div>☐ 9. Red LEDs ×3</div><div>☐ 10. Green LEDs ×3</div>
+          <div>☐ 11. White LEDs ×3</div><div>☐ 12. 1kΩ Resistor</div><div>☐ 13. BC754 Transistor</div><div>☐ 14. LDR Sensor</div><div>☐ 15. Touch Chip Only</div>
+          <div>☐ 16. 1.5V Cells ×2+</div><div>☐ 17. 1.5V Single Case</div><div>☐ 18. 3V Double Case</div><div>☐ 19. 130 DC Motor</div><div>☐ 20. 4-Blade Fan</div>
+          <div>☐ 21. 1.5V DC Bulb</div><div>☐ 22. Bulb Holder</div><div>☐ 23. Iron Nail</div><div>☐ 24. Copper Wire</div><div>☐ 25. Paperclips ×2–3</div>
+        </div>
+      </section>
+      <footer class="doc-footer">
+        <div><strong>CS TECHNOLOGIES · RAWALPINDI</strong> — D-31, D-Block (Near Jinnah Institute), 6th Road, Satellite Town, Rawalpindi</div>
+        <div><strong>+92 337 0100454 · +92 301 5468049</strong> · cstechnologies.com.pk</div>
+      </footer>
+      <div class="page-num">CS Technologies · Robotics Kit 12-Project Manual — Page 4 of 4</div>
+    </div>
+  </section>
+</body>
+</html>

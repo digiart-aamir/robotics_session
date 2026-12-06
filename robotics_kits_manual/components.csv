@@ -1,0 +1,26 @@
+Item_No,Component_Name,Specification,Category,Quantity_Per_Kit,Notes
+1,Mini Breadboard,Mini solderless breadboard,Prototyping,TBD,For solder-free circuit assembly
+2,Jumper Wires (M-M),Male-to-Male flexible jumper wires,Wiring,TBD,Breadboard-to-breadboard connections
+3,Jumper Wires (M-F),Male-to-Female flexible jumper wires,Wiring,TBD,Breadboard-to-pin/header connections
+4,Jumper Wires (F-F),Female-to-Female flexible jumper wires,Wiring,TBD,Pin-to-pin connections
+5,10cm Connecting Wires,10cm stripped insulated wires (Red/Black),Wiring,2+,Included in kit box (table lists 2; image shows bundle)
+6,Alligator / Crocodile Clips,Iron clips with plastic handles (Red & Black),Wiring,2,From kit box for motor/switch/electromagnet connections
+7,Rocker Switch,2-pin ON/OFF rocker switch (plastic shell),Switching,1,From kit box for circuit power control
+8,Buzzer,Active/Piezo DC buzzer,Audio Output,TBD,Audible alert and sound projects
+9,5mm LED (Red),5mm Red Light Emitting Diode,Visual Output,3,Observe anode (+ long leg) and cathode (- short leg)
+10,5mm LED (Green),5mm Green Light Emitting Diode,Visual Output,3,Observe anode (+ long leg) and cathode (- short leg)
+11,5mm LED (White),5mm White Light Emitting Diode,Visual Output,3,Observe anode (+ long leg) and cathode (- short leg)
+12,Resistor (1k),1 kOhm (1k) resistor,Passive Component,TBD,Current limiting / pull-up or base resistor
+13,BC754 Transistor,BC754 transistor,Semiconductor,TBD,Switching / amplification (verify part number if BC547 was intended)
+14,LDR,Light-Dependent Resistor (Photoresistor),Sensor,TBD,Light intensity sensing
+15,Touch Sensor (Chip Only),Touch sensor IC / bare chip only,Sensor,TBD,Chip only (without breakout board/accessories unless added)
+16,1.5V Cell,1.5V battery cell (AAA / No.7 or AA),Power Supply,2+,Use 1 cell for 1.5V or 2 cells in series for 3V (box includes 1x AAA)
+17,1.5V Single-Cell Battery Case,Battery holder/case for 1 x 1.5V cell,Power Supply,1,Single-cell holder (matches kit box #1)
+18,3V Double-Cell Battery Case,Battery holder/case for 2 x 1.5V cells (3V output),Power Supply,1,Double-cell holder for 2 x 1.5V cells in series
+19,DC Motor,130 micro DC motor (low voltage),Actuator,1,Matches kit box #2 (rotational motion & fan drive)
+20,Fan,4-blade plastic fan / propeller,Mechanical,1,Matches kit box #3 (mounts onto DC motor shaft)
+21,Small 1.5V DC Bulb,Miniature screw-base DC bulb (box lists 2.5V),Visual Output,1,Matches kit box #4 (screw-type miniature bulb)
+22,1.5V DC Bulb Holder,Screw-type bulb holder with copper contact,Hardware,1,Matches kit box #5 (mounts miniature screw bulb)
+23,Iron Nail,Iron nail,Electromagnet Kit,1,Matches kit box #10 (core for Electromagnet experiment)
+24,Copper Wire (50-60cm),50-60cm copper winding wire,Electromagnet Kit,1,Matches kit box #11 (coil wire wrapped around iron nail)
+25,Iron Paperclips,Iron paperclips,Electromagnet Kit,2,Matches kit box #12 (table lists 2; image shows 3)
